@@ -52,9 +52,18 @@ git push -u origin main
 2. **Environment Variables**:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `ADMIN_PASSWORD` (yönetim paneli şifresi)
 3. **Deploy**. Adres `arabanda-yer-var-mi.vercel.app` gibi bir şey olur, domain gerekmez.
 
 Sonraki her `git push` otomatik yeniden yayınlanır.
+
+## Yönetim paneli
+
+`/yonetim` adresinde, şifreyle korunan bir panel var: ilanları düzenle (ad, saat, yön, buluşma yeri, açık koltuklar), ilan sil, yolcu çıkar, eski günleri temizle, bugünü sıfırla.
+
+- Şifre `ADMIN_PASSWORD` ortam değişkeninden okunur (Vercel > Settings > Environment Variables). Değiştirince yeniden deploy et.
+- Giriş yapınca tarayıcıya şifrenin kendisi değil, ondan türetilmiş bir imza httpOnly cookie olarak yazılır (30 gün).
+- İşlemler Next.js Server Actions ile sunucuda çalışır. `SUPABASE_SECRET_KEY` tanımlanırsa onu kullanır; tanımlı değilse uygulamanın public key'iyle çalışır.
 
 ## Ayarlar
 
